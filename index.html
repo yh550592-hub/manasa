@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الكيمياء - د. عمر العساسي | مؤسس: يوسف حسن</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #8A2BE2;
+            --secondary-color: #4B0082;
+            --chemistry-blue: #4169E1;
+            --chemistry-green: #32CD32;
+            --chemistry-red: #DC143C;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --border-radius: 10px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            color: var(--dark-color);
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* الهيدر */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 32px;
+            background: white;
+            color: var(--primary-color);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-text h1 {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .logo-text p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .founder-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-top: 5px;
+            display: inline-block;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-right: 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 15px;
+            border-radius: var(--border-radius);
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: white;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--chemistry-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #3159c7;
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #3a0069;
+        }
+
+        .btn-success {
+            background-color: var(--chemistry-green);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #2bb82b;
+        }
+
+        .btn-danger {
+            background-color: var(--chemistry-red);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c11334;
+        }
+
+        /* البانر الرئيسي */
+        .hero {
+            background: linear-gradient(rgba(74, 0, 130, 0.85), rgba(74, 0, 130, 0.9)), url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 40px;
+        }
+
+        .hero h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .teacher-profile {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .teacher-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: white;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: bold;
+            border: 3px solid var(--chemistry-green);
+        }
+
+        .teacher-info h4 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        /* أقسام الصفوف الدراسية */
+        .grades-section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            color: var(--secondary-color);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: var(--primary-color);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .grades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .grade-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .grade-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .grade-header {
+            background: linear-gradient(to right, var(--primary-color), var(--chemistry-blue));
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .grade-header h3 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .grade-content {
+            padding: 25px;
+        }
+
+        .topics-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .topics-list li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .topics-list li:last-child {
+            border-bottom: none;
+        }
+
+        .topics-list i {
+            color: var(--chemistry-green);
+        }
+
+        .progress-container {
+            margin-top: 20px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--chemistry-green), var(--chemistry-blue));
+            border-radius: 5px;
+        }
+
+        /* قسم الدروس اليومية */
+        .daily-lessons {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 40px;
+        }
+
+        .daily-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .lesson-card {
+            background: var(--light-color);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            border-right: 4px solid var(--chemistry-blue);
+            transition: var(--transition);
+        }
+
+        .lesson-card:hover {
+            background: #e9f7fe;
+        }
+
+        .lesson-card h4 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lesson-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        /* واجهة الإدارة */
+        .admin-container {
+            display: flex;
+            margin-top: 30px;
+            gap: 25px;
+        }
+
+        .admin-sidebar {
+            width: 250px;
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px 0;
+            box-shadow: var(--box-shadow);
+            align-self: flex-start;
+        }
+
+        .admin-sidebar h3 {
+            padding: 0 20px 15px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            color: var(--secondary-color);
+        }
+
+        .admin-sidebar ul {
+            list-style: none;
+        }
+
+        .admin-sidebar ul li {
+            margin-bottom: 5px;
+        }
+
+        .admin-sidebar ul li a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            color: var(--dark-color);
+            transition: var(--transition);
+        }
+
+        .admin-sidebar ul li a:hover, .admin-sidebar ul li.active a {
+            background-color: #f0f5ff;
+            color: var(--primary-color);
+            border-right: 3px solid var(--primary-color);
+        }
+
+        .admin-content {
+            flex: 1;
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .admin-section {
+            display: none;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        /* نموذج تسجيل الدخول */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 70vh;
+        }
+
+        .auth-box {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .auth-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--secondary-color);
+            font-size: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.1);
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 15px;
+        }
+
+        /* الفوتر */
+        footer {
+            background: var(--secondary-color);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 22px;
+            color: white;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+            padding-right: 5px;
+        }
+
+        .founder-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-top: 15px;
+        }
+
+        .founder-info h4 {
+            color: var(--chemistry-green);
+            margin-bottom: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        /* التبويبات */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 25px;
+        }
+
+        .tab {
+            padding: 12px 25px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .tab.active {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px 0;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* التجاوب مع الأجهزة المحمولة */
+        @media (max-width: 992px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .admin-container {
+                flex-direction: column;
+            }
+            
+            .admin-sidebar {
+                width: 100%;
+            }
+            
+            .grades-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 28px;
+            }
+            
+            .teacher-profile {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .daily-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .lessons-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-flask"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>منصة الكيمياء التعليمية</h1>
+                    <p>لطلاب الثانوية العامة | د. عمر العساسي</p>
+                    <div class="founder-badge">
+                        <i class="fas fa-crown"></i> مؤسس المنصة: الباشمهندس يوسف حسن
+                    </div>
+                </div>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="showPage('home')"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="#" onclick="showPage('grades')"><i class="fas fa-graduation-cap"></i> الصفوف الدراسية</a></li>
+                    <li><a href="#" onclick="showPage('lessons')"><i class="fas fa-book-open"></i> الدروس اليومية</a></li>
+                    <li><a href="#" onclick="showPage('exams')"><i class="fas fa-file-alt"></i> الاختبارات</a></li>
+                    <li><a href="#" onclick="showPage('videos')"><i class="fas fa-video"></i> الفيديوهات</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-menu">
+                <div class="user-info" id="userInfo">
+                    <div class="user-avatar" id="userAvatar">ض</div>
+                    <div>
+                        <div id="userName">زائر</div>
+                        <small id="userType">طالب</small>
+                    </div>
+                </div>
+                <button id="loginBtn" class="btn btn-primary" onclick="showPage('login')">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </button>
+                <button id="logoutBtn" class="btn btn-danger" onclick="logout()" style="display: none;">
+                    <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                </button>
+                <button id="adminBtn" class="btn btn-secondary" onclick="showPage('admin')" style="display: none;">
+                    <i class="fas fa-cogs"></i> لوحة التحكم
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container">
+        <!-- الصفحة الرئيسية -->
+        <section id="home-page" class="page active">
+            <div class="hero">
+                <h2>مرحباً بكم في منصة الكيمياء التعليمية</h2>
+                <p>أول منصة متخصصة في تدريس الكيمياء لطلاب الثانوية العامة (الصف الأول، الثاني، الثالث) بإشراف مباشر من الدكتور عمر العساسي</p>
+                <div class="teacher-profile">
+                    <div class="teacher-avatar">ع</div>
+                    <div class="teacher-info">
+                        <h4>الدكتور/ عمر العساسي</h4>
+                        <p>دكتور الكيمياء والمشرف على المحتوى التعليمي</p>
+                        <p><i class="fas fa-award"></i> خبير تدريس الكيمياء لأكثر من 15 عاماً</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grades-section">
+                <div class="section-title">
+                    <h2>الصفوف الدراسية</h2>
+                </div>
+                
+                <div class="grades-grid">
+                    <!-- الصف الأول الثانوي -->
+                    <div class="grade-card">
+                        <div class="grade-header">
+                            <h3>الصف الأول الثانوي</h3>
+                            <p>الفصل الدراسي الأول والثاني</p>
+                        </div>
+                        <div class="grade-content">
+                            <ul class="topics-list">
+                                <li><i class="fas fa-check-circle"></i> التركيب الذري</li>
+                                <li><i class="fas fa-check-circle"></i> الجدول الدوري</li>
+                                <li><i class="fas fa-check-circle"></i> الروابط الكيميائية</li>
+                                <li><i class="fas fa-check-circle"></i> الحسابات الكيميائية</li>
+                                <li><i class="fas fa-check-circle"></i> حالات المادة</li>
+                            </ul>
+                            <div class="progress-container">
+                                <div class="progress-label">
+                                    <span>تم إكمال 65%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 65%"></div>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary btn-block" style="margin-top: 15px;" onclick="showPage('first-grade')">الدخول للصف</button>
+                        </div>
+                    </div>
+                    
+                    <!-- الصف الثاني الثانوي -->
+                    <div class="grade-card">
+                        <div class="grade-header">
+                            <h3>الصف الثاني الثانوي</h3>
+                            <p>الفصل الدراسي الأول والثاني</p>
+                        </div>
+                        <div class="grade-content">
+                            <ul class="topics-list">
+                                <li><i class="fas fa-check-circle"></i> سرعة التفاعلات الكيميائية</li>
+                                <li><i class="fas fa-check-circle"></i> الاتزان الكيميائي</li>
+                                <li><i class="fas fa-check-circle"></i> الأحماض والقواعد</li>
+                                <li><i class="fas fa-check-circle"></i> الكيمياء الكهربية</li>
+                                <li><i class="fas fa-check-circle"></i> الكيمياء العضوية</li>
+                            </ul>
+                            <div class="progress-container">
+                                <div class="progress-label">
+                                    <span>تم إكمال 45%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 45%"></div>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary btn-block" style="margin-top: 15px;" onclick="showPage('second-grade')">الدخول للصف</button>
+                        </div>
+                    </div>
+                    
+                    <!-- الصف الثالث الثانوي -->
+                    <div class="grade-card">
+                        <div class="grade-header">
+                            <h3>الصف الثالث الثانوي</h3>
+                            <p>الفصل الدراسي الأول والثاني</p>
+                        </div>
+                        <div class="grade-content">
+                            <ul class="topics-list">
+                                <li><i class="fas fa-check-circle"></i> الكيمياء التحليلية</li>
+                                <li><i class="fas fa-check-circle"></i> الكيمياء النووية</li>
+                                <li><i class="fas fa-check-circle"></i> كيمياء البيئة</li>
+                                <li><i class="fas fa-check-circle"></i> المركبات العضوية</li>
+                                <li><i class="fas fa-check-circle"></i> مراجعات نهائية</li>
+                            </ul>
+                            <div class="progress-container">
+                                <div class="progress-label">
+                                    <span>تم إكمال 30%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 30%"></div>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary btn-block" style="margin-top: 15px;" onclick="showPage('third-grade')">الدخول للصف</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="daily-lessons">
+                <div class="daily-header">
+                    <h2 style="color: var(--secondary-color);"><i class="fas fa-calendar-day"></i> الدروس اليومية</h2>
+                    <div class="tabs">
+                        <div class="tab active" onclick="changeTab('today')">اليوم</div>
+                        <div class="tab" onclick="changeTab('week')">الأسبوع</div>
+                        <div class="tab" onclick="changeTab('month')">الشهر</div>
+                    </div>
+                </div>
+                
+                <div class="tab-content active" id="today-tab">
+                    <div class="lessons-grid">
+                        <div class="lesson-card">
+                            <h4><i class="fas fa-flask"></i> الحسابات الكيميائية</h4>
+                            <p>حل مسائل الحسابات الكيميائية بطريقة سهلة وبسيطة</p>
+                            <div class="lesson-meta">
+                                <span><i class="fas fa-user-graduate"></i> الصف الأول</span>
+                                <span><i class="far fa-clock"></i> 60 دقيقة</span>
+                            </div>
+                        </div>
+                        <div class="lesson-card">
+                            <h4><i class="fas fa-atom"></i> سرعة التفاعلات الكيميائية</h4>
+                            <p>شرح العوامل المؤثرة على سرعة التفاعل الكيميائي</p>
+                            <div class="lesson-meta">
+                                <span><i class="fas fa-user-graduate"></i> الصف الثاني</span>
+                                <span><i class="far fa-clock"></i> 45 دقيقة</span>
+                            </div>
+                        </div>
+                        <div class="lesson-card">
+                            <h4><i class="fas fa-radiation"></i> الكيمياء النووية</h4>
+                            <p>الانشطار النووي والاندماج النووي وتطبيقاتهما</p>
+                            <div class="lesson-meta">
+                                <span><i class="fas fa-user-graduate"></i> الصف الثالث</span>
+                                <span><i class="far fa-clock"></i> 75 دقيقة</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحة تسجيل الدخول -->
+        <section id="login-page" class="page">
+            <div class="auth-container">
+                <div class="auth-box">
+                    <h2 class="auth-title">تسجيل الدخول</h2>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="email"><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                            <input type="email" id="email" class="form-control" placeholder="example@domain.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password"><i class="fas fa-lock"></i> كلمة المرور</label>
+                            <input type="password" id="password" class="form-control" placeholder="أدخل كلمة المرور" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="user-type"><i class="fas fa-user-tag"></i> نوع الحساب</label>
+                            <select id="user-type" class="form-control" required>
+                                <option value="student">طالب</option>
+                                <option value="teacher">مدرس</option>
+                                <option value="admin">مسؤول</option>
+                                <option value="founder">مؤسس</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                        </button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>ليس لديك حساب؟ <a href="#" onclick="showPage('register')">سجل الآن</a></p>
+                        <p style="margin-top: 10px;"><a href="#"><i class="fas fa-key"></i> نسيت كلمة المرور؟</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- واجهة الإدارة -->
+        <section id="admin-page" class="page">
+            <h1 class="section-title"><i class="fas fa-cogs"></i> لوحة تحكم الإدارة</h1>
+            
+            <div class="admin-container">
+                <aside class="admin-sidebar">
+                    <h3><i class="fas fa-tachometer-alt"></i> القائمة</h3>
+                    <ul>
+                        <li class="active"><a href="#" onclick="showAdminSection('dashboard')"><i class="fas fa-chart-line"></i> الإحصائيات</a></li>
+                        <li><a href="#" onclick="showAdminSection('students')"><i class="fas fa-users"></i> الطلاب</a></li>
+                        <li><a href="#" onclick="showAdminSection('content')"><i class="fas fa-book"></i> المحتوى التعليمي</a></li>
+                        <li><a href="#" onclick="showAdminSection('teachers')"><i class="fas fa-chalkboard-teacher"></i> المدرسين</a></li>
+                        <li><a href="#" onclick="showAdminSection('exams')"><i class="fas fa-file-alt"></i> الاختبارات</a></li>
+                        <li><a href="#" onclick="showAdminSection('founder')"><i class="fas fa-crown"></i> إدارة المؤسس</a></li>
+                    </ul>
+                </aside>
+                
+                <main class="admin-content">
+                    <div id="admin-dashboard" class="admin-section active">
+                        <h2 style="color: var(--secondary-color); margin-bottom: 20px;"><i class="fas fa-chart-pie"></i> نظرة عامة على المنصة</h2>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                            <div style="background: linear-gradient(to right, #8A2BE2, #4169E1); color: white; padding: 20px; border-radius: var(--border-radius); text-align: center;">
+                                <h3 style="font-size: 32px;">1,250</h3>
+                                <p>إجمالي الطلاب</p>
+                            </div>
+                            <div style="background: linear-gradient(to right, #32CD32, #228B22); color: white; padding: 20px; border-radius: var(--border-radius); text-align: center;">
+                                <h3 style="font-size: 32px;">156</h3>
+                                <p>درس متاح</p>
+                            </div>
+                            <div style="background: linear-gradient(to right, #FF6347, #DC143C); color: white; padding: 20px; border-radius: var(--border-radius); text-align: center;">
+                                <h3 style="font-size: 32px;">48</h3>
+                                <p>اختبار</p>
+                            </div>
+                            <div style="background: linear-gradient(to right, #FFD700, #FF8C00); color: white; padding: 20px; border-radius: var(--border-radius); text-align: center;">
+                                <h3 style="font-size: 32px;">92%</h3>
+                                <p>رضا الطلاب</p>
+                            </div>
+                        </div>
+                        
+                        <h3 style="margin: 30px 0 15px;">توزيع الطلاب على الصفوف</h3>
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: var(--border-radius);">
+                            <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                                <div style="width: 120px;">الصف الأول</div>
+                                <div style="flex: 1; background: #e9ecef; height: 20px; border-radius: 10px; overflow: hidden;">
+                                    <div style="width: 45%; height: 100%; background: var(--primary-color);"></div>
+                                </div>
+                                <div style="width: 60px; text-align: left; margin-right: 15px;">45%</div>
+                            </div>
+                            <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                                <div style="width: 120px;">الصف الثاني</div>
+                                <div style="flex: 1; background: #e9ecef; height: 20px; border-radius: 10px; overflow: hidden;">
+                                    <div style="width: 35%; height: 100%; background: var(--chemistry-blue);"></div>
+                                </div>
+                                <div style="width: 60px; text-align: left; margin-right: 15px;">35%</div>
+                            </div>
+                            <div style="display: flex; align-items: center;">
+                                <div style="width: 120px;">الصف الثالث</div>
+                                <div style="flex: 1; background: #e9ecef; height: 20px; border-radius: 10px; overflow: hidden;">
+                                    <div style="width: 20%; height: 100%; background: var(--chemistry-green);"></div>
+                                </div>
+                                <div style="width: 60px; text-align: left; margin-right: 15px;">20%</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="admin-founders" class="admin-section">
+                        <h2 style="color: var(--secondary-color); margin-bottom: 20px;"><i class="fas fa-crown"></i> إدارة المؤسسين</h2>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                            <div style="background: #f8f9fa; padding: 25px; border-radius: var(--border-radius);">
+                                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                                    <div style="width: 70px; height: 70px; background: var(--primary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: bold;">ي</div>
+                                    <div>
+                                        <h3 style="color: var(--secondary-color);">الب
